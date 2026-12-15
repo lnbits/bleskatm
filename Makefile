@@ -21,4 +21,4 @@ test-integration: package signer
 .PHONY: signer
 signer:
 	mkdir -p dist
-	$(CXX) -std=c++17 -I"$(LNURL_SOURCE)/src" dev/signer.cpp "$(LNURL_SOURCE)"/src/*.cpp "$(LNURL_SOURCE)"/src/crypto/*.cpp "$(LNURL_SOURCE)"/src/util/*.cpp -o dist/signer
+	$(CXX) -std=c++17 -include cstdint -I"$(LNURL_SOURCE)/src" dev/signer.cpp "$(LNURL_SOURCE)"/src/*.cpp "$(LNURL_SOURCE)"/src/crypto/*.cpp "$(LNURL_SOURCE)"/src/util/*.cpp -o dist/signer

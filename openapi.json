@@ -1,0 +1,39 @@
+{
+  "routes": {
+    "options": {
+      "summary": "Wallet, fiat currency and provider options"
+    },
+    "list-atms": {
+      "summary": "List owned devices"
+    },
+    "get-atm": {
+      "summary": "Get public settings for one owned device"
+    },
+    "create-atm": {
+      "summary": "Create a device"
+    },
+    "update-atm": {
+      "summary": "Update an owned device"
+    },
+    "delete-atm": {
+      "summary": "Revoke an owned device"
+    },
+    "provision": {
+      "summary": "Export the private SD card configuration"
+    },
+    "quote": {
+      "summary": "Verify the ATM signature and return a withdrawal quote",
+      "x-lnbits-local-lnurl": true
+    },
+    "withdraw": {
+      "summary": "Redeem a signed withdrawal",
+      "x-lnbits-local-lnurl": true
+    },
+    "history": {
+      "summary": "Inspect private withdrawal statuses"
+    },
+    "refresh": {
+      "summary": "Reconcile an existing payment"
+    }
+  }
+}

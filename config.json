@@ -1,0 +1,253 @@
+{
+  "id": "bleskatm",
+  "name": "Blesk ATM",
+  "version": "0.1.0",
+  "short_description": "Connect offline Bleskomat ATMs to LNbits and redeem signed Lightning withdrawals.",
+  "tile": "/ext-assets/bleskatm/image/bleskomat.png",
+  "contributors": [
+    {
+      "name": "chill117",
+      "uri": "https://github.com/chill117",
+      "role": "Developer"
+    }
+  ],
+  "license": "MIT",
+  "extension_type": "wasm",
+  "min_lnbits_version": "1.7.1",
+  "warning": "Requires LNbits dev e3a66e8035a8708cae1614312dadfe57cd26d21e. Released v1.7.1 lacks transactions and payment refresh.",
+  "wasm": {
+    "module": "wasm/bleskatm.wasm",
+    "wit": "wasm/bleskatm.wit",
+    "world": "bleskatm",
+    "exports": [
+      {
+        "name": "options",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "list-atms",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "get-atm",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "create-atm",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "update-atm",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "delete-atm",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "provision",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "quote",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "withdraw",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "history",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "refresh",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "recover",
+        "visibility": "event",
+        "sync": true
+      }
+    ]
+  },
+  "permissions": [
+    {
+      "id": "ext.storage.read",
+      "description": "Read private configurations and signed withdrawal records."
+    },
+    {
+      "id": "ext.storage.write",
+      "description": "Persist device keys, used nonces and payout reservations."
+    },
+    {
+      "id": "ext.storage.transaction",
+      "description": "Bind a nonce to one quote and reserve a payment before submission."
+    },
+    {
+      "id": "wallet.list",
+      "description": "Select a Lightning wallet owned by the operator."
+    },
+    {
+      "id": "wallet.pay_invoice_background",
+      "description": "Pay customer invoices within a separate per-wallet grant."
+    },
+    {
+      "id": "wallet.payments.refresh",
+      "description": "Reconcile known outgoing payments in their original wallet."
+    },
+    {
+      "id": "utils.basic",
+      "description": "Generate signing keys and validate withdrawal invoices."
+    },
+    {
+      "id": "http.request",
+      "description": "Look up BTC exchange rates from the configured provider.",
+      "policies": [
+        {
+          "host": "https://api.bitfinex.com"
+        },
+        {
+          "host": "https://www.bitstamp.net"
+        },
+        {
+          "host": "https://api.coinbase.com"
+        },
+        {
+          "host": "https://coinmate.io"
+        },
+        {
+          "host": "https://api.kraken.com"
+        }
+      ]
+    },
+    {
+      "id": "scheduler.user",
+      "description": "Reconcile pending payments once per minute.",
+      "policies": [
+        {
+          "handler": "recover",
+          "cron_expression": "* * * * *",
+          "timezone": "UTC",
+          "max_jobs_per_user": 1
+        }
+      ]
+    }
+  ],
+  "api_routes": [
+    {
+      "method": "GET",
+      "path": "/options",
+      "export": "options",
+      "auth": "user"
+    },
+    {
+      "method": "GET",
+      "path": "/bleskomats",
+      "export": "list-atms",
+      "auth": "user"
+    },
+    {
+      "method": "GET",
+      "path": "/bleskomat/{device}",
+      "export": "get-atm",
+      "auth": "user",
+      "path_params": {
+        "device": "device"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/bleskomat",
+      "export": "create-atm",
+      "auth": "user"
+    },
+    {
+      "method": "PUT",
+      "path": "/bleskomat/{device}",
+      "export": "update-atm",
+      "auth": "user",
+      "path_params": {
+        "device": "device"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/bleskomat/{device}",
+      "export": "delete-atm",
+      "auth": "user",
+      "path_params": {
+        "device": "device"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/bleskomat/{device}/bleskomat.conf",
+      "export": "provision",
+      "auth": "user",
+      "path_params": {
+        "device": "device"
+      },
+      "response_mode": "http"
+    },
+    {
+      "method": "GET",
+      "path": "/u",
+      "export": "quote",
+      "auth": "public",
+      "ownerContext": {
+        "table": "devices",
+        "idParam": "id"
+      },
+      "response_mode": "http"
+    },
+    {
+      "method": "GET",
+      "path": "/c/{claim}",
+      "export": "withdraw",
+      "auth": "public",
+      "path_params": {
+        "claim": "claim"
+      },
+      "ownerContext": {
+        "table": "claims",
+        "idParam": "claim"
+      },
+      "response_mode": "http"
+    },
+    {
+      "method": "GET",
+      "path": "/withdrawals",
+      "export": "history",
+      "auth": "user"
+    },
+    {
+      "method": "POST",
+      "path": "/withdrawals/{claim}",
+      "export": "refresh",
+      "auth": "user",
+      "path_params": {
+        "claim": "claim"
+      }
+    }
+  ],
+  "openapi": "openapi.json",
+  "ui_routes": [
+    {
+      "path": "/bleskatm",
+      "entrypoint": "ui/index.html",
+      "auth": "user"
+    }
+  ]
+}

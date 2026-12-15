@@ -5,6 +5,16 @@ import {randomUUID, createHash, createHmac} from 'node:crypto'
 import {screens} from './browser.mjs'
 const {BASE_URL: base, ADMIN_TOKEN: owner, LNBITS_CORE_PATH: core} = process.env
 assert.ok(base.startsWith('http://127.0.0.1:'))
+async function checkHttp(res) {
+  if (res.ok) return
+  const body = await res.json().catch(() => ({}))
+  const reason =
+    typeof body.detail === 'string' &&
+    /^(WASM |Invalid storage|Storage |Payment |HTTP request )/.test(body.detail)
+      ? body.detail.replace(/[a-zA-Z0-9._-]{12,}/g, '[redacted]').slice(0, 160)
+      : 'unavailable'
+  throw new Error('HTTP ' + res.status + ' ' + reason)
+}
 async function http(path, method = 'GET', body, token = owner, key = null) {
   const res = await fetch(base + path, {
     method,
@@ -15,7 +25,7 @@ async function http(path, method = 'GET', body, token = owner, key = null) {
     },
     body: JSON.stringify(body)
   })
-  assert.ok(res.ok, method + ' ' + path + ' ' + res.status)
+  await checkHttp(res)
   return res.json()
 }
 const endpoint = '/api/v1/ext/bleskatm'
@@ -168,7 +178,7 @@ const signed = (n, value = '1.25', short = true, description = '') => {
 }
 async function scan(url) {
   const res = await fetch(url)
-  assert.ok(res.ok, 'LNURL HTTP status ' + res.status)
+  await checkHttp(res)
   return res.json()
 }
 const balance = async () =>

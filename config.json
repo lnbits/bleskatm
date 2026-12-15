@@ -3,7 +3,7 @@
   "name": "Blesk ATM",
   "version": "0.1.0",
   "short_description": "Connect offline Bleskomat ATMs to LNbits and redeem signed Lightning withdrawals.",
-  "tile": "/ext-assets/bleskatm/image/bleskomat.png",
+  "tile": "/ext-assets/bleskatm/assets/icon.png",
   "contributors": [
     {
       "name": "chill117",

@@ -207,7 +207,7 @@
 
   <q-dialog v-model="formDialog.show" position="top" @hide="closeFormDialog">
     <q-card class="q-pa-lg q-pt-xl lnbits__dialog-card">
-      <q-form @submit="sendFormData" class="q-gutter-md">
+      <div @keyup.enter="sendFormData" class="q-gutter-md">
         <q-select
           filled
           dense
@@ -254,7 +254,7 @@
             v-if="formDialog.data.id"
             unelevated
             color="primary"
-            type="submit"
+            @click="sendFormData"
             :loading="saving"
             >Update Bleskomat</q-btn
           >
@@ -262,13 +262,8 @@
             v-else
             unelevated
             color="primary"
-            :disable="
-                formDialog.data.wallet == null ||
-                formDialog.data.name == null ||
-                formDialog.data.fiat_currency == null ||
-                formDialog.data.exchange_rate_provider == null ||
-                formDialog.data.fee == null"
-            type="submit"
+            :disable="!canSubmit"
+            @click="sendFormData"
             :loading="saving"
             >Add Bleskomat</q-btn
           >
@@ -276,7 +271,7 @@
             >Cancel</q-btn
           >
         </div>
-      </q-form>
+      </div>
     </q-card>
   </q-dialog>
 </div>

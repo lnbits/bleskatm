@@ -1,12 +1,13 @@
 const render = (()=>{
-const { createTextVNode: _createTextVNode, resolveComponent: _resolveComponent, withCtx: _withCtx, createVNode: _createVNode, createElementVNode: _createElementVNode, renderList: _renderList, Fragment: _Fragment, openBlock: _openBlock, createElementBlock: _createElementBlock, toDisplayString: _toDisplayString, createBlock: _createBlock, withModifiers: _withModifiers, createCommentVNode: _createCommentVNode, resolveDirective: _resolveDirective, withDirectives: _withDirectives } = Vue
+const { createTextVNode: _createTextVNode, resolveComponent: _resolveComponent, withCtx: _withCtx, createVNode: _createVNode, createElementVNode: _createElementVNode, renderList: _renderList, Fragment: _Fragment, openBlock: _openBlock, createElementBlock: _createElementBlock, toDisplayString: _toDisplayString, createBlock: _createBlock, withModifiers: _withModifiers, createCommentVNode: _createCommentVNode, resolveDirective: _resolveDirective, withDirectives: _withDirectives, withKeys: _withKeys } = Vue
 
 const _hoisted_1 = { class: "row q-col-gutter-md" }
 const _hoisted_2 = { class: "col-12 col-md-7 q-gutter-y-md" }
 const _hoisted_3 = { class: "col-12 col-md-5 q-gutter-y-md" }
 const _hoisted_4 = ["onClick"]
 const _hoisted_5 = ["onClick"]
-const _hoisted_6 = { class: "row q-mt-lg" }
+const _hoisted_6 = ["onKeyup"]
+const _hoisted_7 = { class: "row q-mt-lg" }
 
 return function render(_ctx, _cache) {
   const _component_q_btn = _resolveComponent("q-btn")
@@ -25,7 +26,6 @@ return function render(_ctx, _cache) {
   const _component_q_list = _resolveComponent("q-list")
   const _component_q_select = _resolveComponent("q-select")
   const _component_q_input = _resolveComponent("q-input")
-  const _component_q_form = _resolveComponent("q-form")
   const _component_q_dialog = _resolveComponent("q-dialog")
   const _directive_close_popup = _resolveDirective("close-popup")
 
@@ -332,104 +332,96 @@ return function render(_ctx, _cache) {
       default: _withCtx(() => [
         _createVNode(_component_q_card, { class: "q-pa-lg q-pt-xl lnbits__dialog-card" }, {
           default: _withCtx(() => [
-            _createVNode(_component_q_form, {
-              onSubmit: _ctx.sendFormData,
+            _createElementVNode("div", {
+              onKeyup: _withKeys(_ctx.sendFormData, ["enter"]),
               class: "q-gutter-md"
-            }, {
-              default: _withCtx(() => [
-                _createVNode(_component_q_select, {
-                  filled: "",
-                  dense: "",
-                  "emit-value": "",
-                  modelValue: _ctx.formDialog.data.wallet,
-                  "onUpdate:modelValue": $event => ((_ctx.formDialog.data.wallet) = $event),
-                  options: _ctx.wallets,
-                  label: "Wallet *",
-                  "map-options": "",
-                  disable: !!_ctx.formDialog.data.id
-                }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue", "options", "disable"]),
-                _createVNode(_component_q_input, {
-                  filled: "",
-                  dense: "",
-                  modelValue: _ctx.formDialog.data.name,
-                  "onUpdate:modelValue": $event => ((_ctx.formDialog.data.name) = $event),
-                  modelModifiers: { trim: true },
-                  type: "text",
-                  label: "Name *"
-                }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue"]),
-                _createVNode(_component_q_select, {
-                  filled: "",
-                  dense: "",
-                  modelValue: _ctx.formDialog.data.fiat_currency,
-                  "onUpdate:modelValue": $event => ((_ctx.formDialog.data.fiat_currency) = $event),
-                  options: _ctx.formDialog.fiatCurrencies,
-                  label: "Fiat Currency *"
-                }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue", "options"]),
-                _createVNode(_component_q_select, {
-                  filled: "",
-                  dense: "",
-                  modelValue: _ctx.formDialog.data.exchange_rate_provider,
-                  "onUpdate:modelValue": $event => ((_ctx.formDialog.data.exchange_rate_provider) = $event),
-                  options: _ctx.formDialog.exchangeRateProviders,
-                  label: "Exchange Rate Provider *"
-                }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue", "options"]),
-                _createVNode(_component_q_input, {
-                  filled: "",
-                  dense: "",
-                  modelValue: _ctx.formDialog.data.fee,
-                  "onUpdate:modelValue": $event => ((_ctx.formDialog.data.fee) = $event),
-                  modelModifiers: { trim: true },
-                  type: "text",
-                  label: "Fee (%) *"
-                }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue"]),
-                _createElementVNode("div", _hoisted_6, [
-                  (_ctx.formDialog.data.id)
-                    ? (_openBlock(), _createBlock(_component_q_btn, {
-                        key: 0,
-                        unelevated: "",
-                        color: "primary",
-                        type: "submit",
-                        loading: _ctx.saving
-                      }, {
-                        default: _withCtx(() => [...(_cache[13] || (_cache[13] = [
-                          _createTextVNode("Update Bleskomat", -1 /* CACHED */)
-                        ]))]),
-                        _: 1 /* STABLE */
-                      }, 8 /* PROPS */, ["loading"]))
-                    : (_openBlock(), _createBlock(_component_q_btn, {
-                        key: 1,
-                        unelevated: "",
-                        color: "primary",
-                        disable: 
-                _ctx.formDialog.data.wallet == null ||
-                _ctx.formDialog.data.name == null ||
-                _ctx.formDialog.data.fiat_currency == null ||
-                _ctx.formDialog.data.exchange_rate_provider == null ||
-                _ctx.formDialog.data.fee == null,
-                        type: "submit",
-                        loading: _ctx.saving
-                      }, {
-                        default: _withCtx(() => [...(_cache[14] || (_cache[14] = [
-                          _createTextVNode("Add Bleskomat", -1 /* CACHED */)
-                        ]))]),
-                        _: 1 /* STABLE */
-                      }, 8 /* PROPS */, ["disable", "loading"])),
-                  _withDirectives((_openBlock(), _createBlock(_component_q_btn, {
-                    flat: "",
-                    color: "grey",
-                    class: "q-ml-auto"
-                  }, {
-                    default: _withCtx(() => [...(_cache[15] || (_cache[15] = [
-                      _createTextVNode("Cancel", -1 /* CACHED */)
-                    ]))]),
-                    _: 1 /* STABLE */
-                  })), [
-                    [_directive_close_popup]
-                  ])
+            }, [
+              _createVNode(_component_q_select, {
+                filled: "",
+                dense: "",
+                "emit-value": "",
+                modelValue: _ctx.formDialog.data.wallet,
+                "onUpdate:modelValue": $event => ((_ctx.formDialog.data.wallet) = $event),
+                options: _ctx.wallets,
+                label: "Wallet *",
+                "map-options": "",
+                disable: !!_ctx.formDialog.data.id
+              }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue", "options", "disable"]),
+              _createVNode(_component_q_input, {
+                filled: "",
+                dense: "",
+                modelValue: _ctx.formDialog.data.name,
+                "onUpdate:modelValue": $event => ((_ctx.formDialog.data.name) = $event),
+                modelModifiers: { trim: true },
+                type: "text",
+                label: "Name *"
+              }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue"]),
+              _createVNode(_component_q_select, {
+                filled: "",
+                dense: "",
+                modelValue: _ctx.formDialog.data.fiat_currency,
+                "onUpdate:modelValue": $event => ((_ctx.formDialog.data.fiat_currency) = $event),
+                options: _ctx.formDialog.fiatCurrencies,
+                label: "Fiat Currency *"
+              }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue", "options"]),
+              _createVNode(_component_q_select, {
+                filled: "",
+                dense: "",
+                modelValue: _ctx.formDialog.data.exchange_rate_provider,
+                "onUpdate:modelValue": $event => ((_ctx.formDialog.data.exchange_rate_provider) = $event),
+                options: _ctx.formDialog.exchangeRateProviders,
+                label: "Exchange Rate Provider *"
+              }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue", "options"]),
+              _createVNode(_component_q_input, {
+                filled: "",
+                dense: "",
+                modelValue: _ctx.formDialog.data.fee,
+                "onUpdate:modelValue": $event => ((_ctx.formDialog.data.fee) = $event),
+                modelModifiers: { trim: true },
+                type: "text",
+                label: "Fee (%) *"
+              }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue"]),
+              _createElementVNode("div", _hoisted_7, [
+                (_ctx.formDialog.data.id)
+                  ? (_openBlock(), _createBlock(_component_q_btn, {
+                      key: 0,
+                      unelevated: "",
+                      color: "primary",
+                      onClick: _ctx.sendFormData,
+                      loading: _ctx.saving
+                    }, {
+                      default: _withCtx(() => [...(_cache[13] || (_cache[13] = [
+                        _createTextVNode("Update Bleskomat", -1 /* CACHED */)
+                      ]))]),
+                      _: 1 /* STABLE */
+                    }, 8 /* PROPS */, ["onClick", "loading"]))
+                  : (_openBlock(), _createBlock(_component_q_btn, {
+                      key: 1,
+                      unelevated: "",
+                      color: "primary",
+                      disable: !_ctx.canSubmit,
+                      onClick: _ctx.sendFormData,
+                      loading: _ctx.saving
+                    }, {
+                      default: _withCtx(() => [...(_cache[14] || (_cache[14] = [
+                        _createTextVNode("Add Bleskomat", -1 /* CACHED */)
+                      ]))]),
+                      _: 1 /* STABLE */
+                    }, 8 /* PROPS */, ["disable", "onClick", "loading"])),
+                _withDirectives((_openBlock(), _createBlock(_component_q_btn, {
+                  flat: "",
+                  color: "grey",
+                  class: "q-ml-auto"
+                }, {
+                  default: _withCtx(() => [...(_cache[15] || (_cache[15] = [
+                    _createTextVNode("Cancel", -1 /* CACHED */)
+                  ]))]),
+                  _: 1 /* STABLE */
+                })), [
+                  [_directive_close_popup]
                 ])
-              ]),
-              _: 1 /* STABLE */
-            }, 8 /* PROPS */, ["onSubmit"])
+              ])
+            ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_6)
           ]),
           _: 1 /* STABLE */
         })
@@ -485,6 +477,12 @@ const app = Vue.createApp({
       data: defaults()
     }
   }),
+  computed: {
+    canSubmit() {
+      const d = this.formDialog.data
+      return !!(d.wallet && d.name && d.fiat_currency && d.exchange_rate_provider && d.fee !== '')
+    }
+  },
   methods: {
     open(url) {
       return request({action: 'navigation.open_new_tab', url})
@@ -524,7 +522,7 @@ const app = Vue.createApp({
       this.formDialog.show = true
     },
     async sendFormData() {
-      if (this.saving) return
+      if (this.saving || !this.canSubmit) return
       this.saving = true
       try {
         const {id, wallet, name, fiat_currency, exchange_rate_provider, fee} =

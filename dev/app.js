@@ -44,6 +44,18 @@ const app = Vue.createApp({
       data: defaults()
     }
   }),
+  computed: {
+    canSubmit() {
+      const d = this.formDialog.data
+      return !!(
+        d.wallet &&
+        d.name &&
+        d.fiat_currency &&
+        d.exchange_rate_provider &&
+        d.fee !== ''
+      )
+    }
+  },
   methods: {
     open(url) {
       return request({action: 'navigation.open_new_tab', url})
@@ -83,7 +95,7 @@ const app = Vue.createApp({
       this.formDialog.show = true
     },
     async sendFormData() {
-      if (this.saving) return
+      if (this.saving || !this.canSubmit) return
       this.saving = true
       try {
         const {id, wallet, name, fiat_currency, exchange_rate_provider, fee} =

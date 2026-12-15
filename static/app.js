@@ -480,7 +480,13 @@ const app = Vue.createApp({
   computed: {
     canSubmit() {
       const d = this.formDialog.data
-      return !!(d.wallet && d.name && d.fiat_currency && d.exchange_rate_provider && d.fee !== '')
+      return !!(
+        d.wallet &&
+        d.name &&
+        d.fiat_currency &&
+        d.exchange_rate_provider &&
+        d.fee !== ''
+      )
     }
   },
   methods: {

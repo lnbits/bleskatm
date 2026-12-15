@@ -1,0 +1,17 @@
+body {
+  background: transparent !important;
+}
+#bleskatm {
+  padding: 24px;
+}
+.lnbits__dialog-card {
+  overflow-wrap: anywhere;
+}
+.body--light #bleskatm .q-card {
+  background: rgba(255, 255, 255, 0.88) !important;
+}
+@media (max-width: 599px) {
+  #bleskatm {
+    padding: 24px 16px;
+  }
+}

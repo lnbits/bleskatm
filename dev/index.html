@@ -1,0 +1,282 @@
+<div class="row q-col-gutter-md">
+  <div class="col-12 col-md-7 q-gutter-y-md">
+    <q-card>
+      <q-card-section>
+        <q-btn unelevated color="primary" @click="formDialog.show = true"
+          >Add Bleskomat</q-btn
+        >
+      </q-card-section>
+    </q-card>
+
+    <q-card>
+      <q-card-section>
+        <div class="row items-center no-wrap q-mb-md">
+          <div class="col">
+            <h5 class="text-subtitle1 q-my-none">Bleskomats</h5>
+          </div>
+        </div>
+        <q-table
+          dense
+          flat
+          :rows="bleskomats"
+          row-key="id"
+          :loading="loading"
+          :columns="bleskomatsTable.columns"
+          v-model:pagination="bleskomatsTable.pagination"
+        >
+          <template v-slot:header="props">
+            <q-tr :props="props">
+              <q-th auto-width></q-th>
+              <q-th v-for="col in props.cols" :key="col.name" :props="props">
+                {{ col.label }}
+              </q-th>
+              <q-th auto-width></q-th>
+            </q-tr>
+          </template>
+          <template v-slot:body="props">
+            <q-tr :props="props">
+              <q-td auto-width>
+                <q-btn
+                  flat
+                  dense
+                  size="xs"
+                  icon="file_download"
+                  aria-label="Export configuration"
+                  color="orange"
+                  @click="exportConfigFile(props.row.id)"
+                >
+                  <q-tooltip content-class="bg-accent"
+                    >Export Configuration</q-tooltip
+                  >
+                </q-btn>
+              </q-td>
+              <q-td v-for="col in props.cols" :key="col.name" :props="props">
+                {{ col.value }}
+              </q-td>
+              <q-td auto-width>
+                <q-btn
+                  flat
+                  dense
+                  size="xs"
+                  @click="openUpdateDialog(props.row.id)"
+                  icon="edit"
+                  aria-label="Edit"
+                  color="light-blue"
+                >
+                  <q-tooltip content-class="bg-accent">Edit</q-tooltip>
+                </q-btn>
+                <q-btn
+                  flat
+                  dense
+                  size="xs"
+                  @click="deleteBleskomat(props.row.id)"
+                  icon="cancel"
+                  aria-label="Delete"
+                  color="pink"
+                >
+                  <q-tooltip content-class="bg-accent">Delete</q-tooltip>
+                </q-btn>
+              </q-td>
+            </q-tr>
+          </template>
+        </q-table>
+      </q-card-section>
+    </q-card>
+  </div>
+
+  <div class="col-12 col-md-5 q-gutter-y-md">
+    <q-card>
+      <q-card-section>
+        <h6 class="text-subtitle1 q-my-none">LNbits Bleskomat extension</h6>
+      </q-card-section>
+      <q-card-section class="q-pa-none">
+        <q-separator></q-separator>
+        <q-list>
+          <q-expansion-item
+            group="extras"
+            icon="swap_vertical_circle"
+            label="Setup guide"
+            :content-inset-level="0.5"
+          >
+            <q-card>
+              <q-card-section>
+                <p>
+                  This extension allows you to connect a Bleskomat ATM to an
+                  lnbits wallet. It will work with both the
+                  <a
+                    class="text-secondary"
+                    href="#"
+                    @click.prevent="open('https://github.com/samotari/bleskomat')"
+                    >open-source DIY Bleskomat ATM project</a
+                  >
+                  as well as the
+                  <a
+                    class="text-secondary"
+                    href="#"
+                    @click.prevent="open('https://www.bleskomat.com/')"
+                    >commercial Bleskomat ATM</a
+                  >.
+                </p>
+                <h5 class="text-subtitle1 q-my-none">
+                  Connect Your Bleskomat ATM
+                </h5>
+                <div>
+                  <ol>
+                    <li>
+                      Click the "Add Bleskomat" button on this page to begin.
+                    </li>
+                    <li>
+                      Choose a wallet. This will be the wallet that is used to
+                      pay satoshis to your ATM customers.
+                    </li>
+                    <li>
+                      Choose the fiat currency. This should match the fiat
+                      currency that your ATM accepts.
+                    </li>
+                    <li>
+                      Pick an exchange rate provider. This is the API that will
+                      be used to query the fiat to satoshi exchange rate at the
+                      time your customer attempts to withdraw their funds.
+                    </li>
+                    <li>Set your ATM's fee percentage.</li>
+                    <li>Click "Add Bleskomat" and review the wallet grant.</li>
+                    <li>
+                      Find the new Bleskomat in the list and then click the
+                      export icon to open your private configuration. Use Save
+                      As to save bleskomat.conf in plain text.
+                    </li>
+                    <li>
+                      Copy the configuration file ("bleskomat.conf") to your
+                      ATM's SD card.
+                    </li>
+                    <li>
+                      Restart Your Bleskomat ATM. It should automatically reload
+                      the configurations from the SD card.
+                    </li>
+                  </ol>
+                </div>
+                <h5 class="text-subtitle1 q-my-none">How does it work?</h5>
+                <p>
+                  Since the Bleskomat ATMs are designed to be offline, a
+                  cryptographic signing scheme is used to verify that the URL
+                  was generated by an authorized device. When one of your
+                  customers inserts fiat money into the device, a signed URL
+                  (lnurl-withdraw) is created and displayed as a QR code. Your
+                  customer scans the QR code with their lnurl-supporting mobile
+                  app, their mobile app communicates with the web API of lnbits
+                  to verify the signature, the fiat currency amount is converted
+                  to sats, the customer accepts the withdrawal, and finally
+                  lnbits will pay the customer from your lnbits wallet.
+                </p>
+              </q-card-section>
+            </q-card>
+            <q-btn
+              flat
+              label="Swagger API"
+              @click="open('/docs#/Blesk%20ATM')"
+            ></q-btn>
+          </q-expansion-item>
+
+          <q-expansion-item
+            v-if="history.length"
+            icon="receipt"
+            label="Withdrawals"
+          >
+            <q-list>
+              <q-item v-for="row in history" :key="row.id">
+                <q-item-section>
+                  <q-item-label>{{row.device}} · {{row.status}}</q-item-label>
+                  <q-item-label caption>{{row.amount_msat}} msat</q-item-label>
+                </q-item-section>
+                <q-item-section side v-if="row.can_refresh">
+                  <q-btn
+                    flat
+                    dense
+                    icon="refresh"
+                    aria-label="Check payment"
+                    @click="refresh(row.id)"
+                  />
+                </q-item-section>
+              </q-item>
+            </q-list>
+          </q-expansion-item>
+        </q-list>
+      </q-card-section>
+    </q-card>
+  </div>
+
+  <q-dialog v-model="formDialog.show" position="top" @hide="closeFormDialog">
+    <q-card class="q-pa-lg q-pt-xl lnbits__dialog-card">
+      <q-form @submit="sendFormData" class="q-gutter-md">
+        <q-select
+          filled
+          dense
+          emit-value
+          v-model="formDialog.data.wallet"
+          :options="wallets"
+          label="Wallet *"
+          map-options
+          :disable="!!formDialog.data.id"
+        >
+        </q-select>
+        <q-input
+          filled
+          dense
+          v-model.trim="formDialog.data.name"
+          type="text"
+          label="Name *"
+        ></q-input>
+        <q-select
+          filled
+          dense
+          v-model="formDialog.data.fiat_currency"
+          :options="formDialog.fiatCurrencies"
+          label="Fiat Currency *"
+        >
+        </q-select>
+        <q-select
+          filled
+          dense
+          v-model="formDialog.data.exchange_rate_provider"
+          :options="formDialog.exchangeRateProviders"
+          label="Exchange Rate Provider *"
+        >
+        </q-select>
+        <q-input
+          filled
+          dense
+          v-model.trim="formDialog.data.fee"
+          type="text"
+          label="Fee (%) *"
+        ></q-input>
+        <div class="row q-mt-lg">
+          <q-btn
+            v-if="formDialog.data.id"
+            unelevated
+            color="primary"
+            type="submit"
+            :loading="saving"
+            >Update Bleskomat</q-btn
+          >
+          <q-btn
+            v-else
+            unelevated
+            color="primary"
+            :disable="
+                formDialog.data.wallet == null ||
+                formDialog.data.name == null ||
+                formDialog.data.fiat_currency == null ||
+                formDialog.data.exchange_rate_provider == null ||
+                formDialog.data.fee == null"
+            type="submit"
+            :loading="saving"
+            >Add Bleskomat</q-btn
+          >
+          <q-btn v-close-popup flat color="grey" class="q-ml-auto"
+            >Cancel</q-btn
+          >
+        </div>
+      </q-form>
+    </q-card>
+  </q-dialog>
+</div>

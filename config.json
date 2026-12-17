@@ -1,7 +1,7 @@
 {
   "id": "bleskatm",
   "name": "Blesk ATM",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "short_description": "Connect offline Bleskomat ATMs to LNbits and redeem signed Lightning withdrawals.",
   "tile": "/ext-assets/bleskatm/assets/icon.png",
   "contributors": [
@@ -13,8 +13,8 @@
   ],
   "license": "MIT",
   "extension_type": "wasm",
-  "min_lnbits_version": "1.7.1",
-  "warning": "Requires LNbits dev e3a66e8035a8708cae1614312dadfe57cd26d21e. Released v1.7.1 lacks transactions and payment refresh.",
+  "min_lnbits_version": "1.8.0-rc1",
+  "warning": "Requires LNbits 1.8.0-rc1 or later. Released v1.7.1 lacks transactions and payment refresh.",
   "wasm": {
     "module": "wasm/bleskatm.wasm",
     "wit": "wasm/bleskatm.wit",

@@ -287,6 +287,10 @@ fn grant_denied(p: &wit::PayResponse) -> bool {
         && !p.success
         && p.payment_hash.is_none()
         && p.checking_id.is_none()
+        && p.payment_request.is_none()
+        && p.status.is_none()
+        && p.amount_msat == 0
+        && p.fee_msat == 0
         && matches!(
             p.error.as_deref(),
             Some(
@@ -294,6 +298,9 @@ fn grant_denied(p: &wit::PayResponse) -> bool {
                     | "missing wallet background grant"
                     | "background grant disabled"
                     | "payment exceeds max amount"
+                    | "Background payment destination not allowed."
+                    | "Background payments to the same wallet are not allowed."
+                    | "Could not validate background payment destination."
                     | "external destination not allowed"
                     | "destination wallet is not owned by user"
             )
@@ -303,6 +310,40 @@ fn grant_denied(p: &wit::PayResponse) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn destination_denials_require_no_evidence_of_dispatch() {
+        for reason in [
+            "Background payment destination not allowed.",
+            "Background payments to the same wallet are not allowed.",
+            "Could not validate background payment destination.",
+        ] {
+            let mut p = wit::PayResponse {
+                ok: false,
+                error: Some(reason.into()),
+                checking_id: None,
+                payment_hash: None,
+                status: None,
+                amount_msat: 0,
+                fee_msat: 0,
+                pending: false,
+                success: false,
+                payment_request: None,
+            };
+            assert!(grant_denied(&p));
+            p.pending = true;
+            assert!(!grant_denied(&p));
+            p.pending = false;
+            p.payment_hash = Some("ab".repeat(32));
+            assert!(!grant_denied(&p));
+            p.payment_hash = None;
+            p.error = Some(format!("Payment failed: {reason}"));
+            assert!(!grant_denied(&p));
+            p.error = Some("timeout".into());
+            assert!(!grant_denied(&p));
+        }
+    }
+
     fn claim() -> Claim {
         Claim {
             id: "test".into(),

@@ -2,11 +2,11 @@
 
 Rust WASM migration of [Bleskomat for LNbits by chill117](https://github.com/lnbits/bleskomat/tree/c925bbf64a130497a5926a609b690c4062918439). Connect an offline Bleskomat to an LNbits wallet. Customers scan the device's signed LNURL and supply a Lightning invoice to redeem their funds.
 
-**Requires LNbits 1.8.0-rc1 or later.** Verified against [LNbits core b8e160f74de0118bc2e0e25f7b905000c059d0a8](https://github.com/lnbits/lnbits/commit/b8e160f74de0118bc2e0e25f7b905000c059d0a8). This extension uses core support for transactional redemptions and payment status checks.
+**Requires LNbits 1.8.0-rc1 or later.** Verified against [LNbits core 1e19454393f2f3b8479ec2decd1e1ff636c20ea8](https://github.com/lnbits/lnbits/commit/1e19454393f2f3b8479ec2decd1e1ff636c20ea8). This extension uses core support for transactional redemptions and payment status checks.
 
 ## Installation
 
-1. Download `bleskatm-0.1.1.zip` and `SHA256SUMS` from the [release](https://github.com/lnbits/bleskatm/releases/tag/v0.1.1). Run `sha256sum -c SHA256SUMS`. GitHub's automatic source archives include development files and cannot be installed.
+1. Download `bleskatm-0.1.2.zip` and `SHA256SUMS` from the [release](https://github.com/lnbits/bleskatm/releases/tag/v0.1.2). Run `sha256sum -c SHA256SUMS`. GitHub's automatic source archives include development files and cannot be installed.
 2. On the exact dev checkout, configure Extensions with a WASM manifest pointing to the release ZIP, its digest and tagged config. Install and activate Blesk ATM, approve its permissions and enable it for your account. For local development you can extract the runtime ZIP under `LNBITS_WASM_EXTENSIONS_PATH` with `bleskatm/config.json` directly inside that folder, restart LNbits and approve and enable the extension in Extensions.
 3. Create fresh devices. Python storage and device credentials are separate. Existing hardware needs a new SD card configuration before use.
 
@@ -74,6 +74,6 @@ Testing simulates hardware and provider responses. It uses no real funds. Commer
 
 ## Release and credits
 
-Update version metadata, lockfiles, generated runtime files and [release notes](RELEASE.md). After local verification and green main CI, tag the exact tested commit with a new version such as `git tag v0.1.1 <sha>` and push that tag. The tag workflow verifies the package and passes the same ZIP and checksum file to the release job. Compare the public files to the verified workflow artifacts before proposing registration on a compatible core version.
+Update version metadata, lockfiles, generated runtime files and [release notes](RELEASE.md). After local verification and green main CI, tag the exact tested commit with a new version such as `git tag v0.1.2 <sha>` and push that tag. The tag workflow verifies the package and passes the same ZIP and checksum file to the release job. Compare the public files to the verified workflow artifacts before proposing registration on a compatible core version.
 
 The templates, UI logic, currency list and icon are adapted from [Bleskomat](https://github.com/lnbits/bleskomat) under its [MIT license](LICENSE). The parent bridge and test harness adapt [Sat Pool](https://github.com/lnbits/satpool) under [its license](LICENSE.satpool). The external C++ library is compiled for tests only.
